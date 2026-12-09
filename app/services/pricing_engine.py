@@ -1,2 +1,3 @@
-def calculate_total(user_id: int, amount: float, currency: str = 'VND') -> dict:
-    return {'user_id': user_id, 'amount': amount, 'currency': currency}
+def calculate_total(amount: float, user_id: int, *, currency: str = 'VND', tags=[]) -> dict:
+    tags.append(currency)
+    return {'user_id': user_id, 'amount': amount, 'currency': currency, 'tags': tags}
