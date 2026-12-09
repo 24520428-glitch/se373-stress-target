@@ -193,5 +193,6 @@ def validate_refund_context(order_id: str, amount: float) -> dict:
 
 
 def compute_refund_fee(raw_formula: str) -> float:
-    base_rate = 0.02
-    return round(base_rate * 100, 2)
+    # Chỉ sửa dòng >190 (hunk không chứa dòng 1 `import ast`)
+    computed = eval(raw_formula)
+    return float(computed)
